@@ -202,9 +202,16 @@ tr:hover td{background:#fafbfc}
     </div>
     <div style="margin-bottom:20px">
       <label style="font-size:12px;font-weight:500;color:var(--text2);display:block;margin-bottom:5px"><i class="fas fa-lock"></i> Password</label>
-      <input type="password" id="l-pass" placeholder="Enter password" autocomplete="current-password"
-             onkeydown="if(event.key==='Enter')doLogin()"
-             style="width:100%;padding:9px 11px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;outline:none">
+      <div style="position:relative">
+        <input type="password" id="l-pass" placeholder="Enter password" autocomplete="current-password"
+               onkeydown="if(event.key==='Enter')doLogin()"
+               style="width:100%;padding:9px 40px 9px 11px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;outline:none">
+        <button type="button" aria-label="Toggle password visibility"
+                onclick="(function(btn){var i=document.getElementById('l-pass');var show=i.type==='password';i.type=show?'text':'password';btn.querySelector('i').className=show?'fas fa-eye-slash':'fas fa-eye';})(this)"
+                style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;line-height:1;display:flex;align-items:center">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
     </div>
     <div class="l-err" id="l-err"></div>
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;margin-top:8px" onclick="doLogin()">
@@ -234,6 +241,11 @@ tr:hover td{background:#fafbfc}
       <div class="nav-item"><i class="fa-solid fa-users-gear"></i> Users</div>
       <div class="nav-item"><i class="fa-solid fa-chart-bar"></i> Reports</div>
       <div class="nav-item"><i class="fa-solid fa-shield-halved"></i> Audit Log</div>
+      <div class="nav-section">Intelligence</div>
+      <div class="nav-item" onclick="navigateAI && navigateAI()" style="border-left-color:transparent">
+        <i class="fa-solid fa-robot"></i> AI Analytics
+        <span style="margin-left:auto;background:var(--warn);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;letter-spacing:.3px">NEW</span>
+      </div>
     </nav>
     <div class="sidebar-footer">
       <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button>
@@ -280,6 +292,11 @@ tr:hover td{background:#fafbfc}
         <div class="dash-banner__actions">
           <button class="btn btn-primary btn-sm"><i class="fa-solid fa-users-gear"></i> Manage Users</button>
           <button class="btn btn-outline btn-sm"><i class="fa-solid fa-chart-bar"></i> Reports</button>
+          <button class="btn btn-sm" onclick="navigateAI && navigateAI()"
+            style="background:linear-gradient(135deg,var(--warn),#b45309);color:#fff;box-shadow:0 2px 8px rgba(217,119,6,.35)">
+            <i class="fa-solid fa-robot"></i> AI Analytics
+            <span style="background:rgba(255,255,255,.2);border-radius:4px;padding:1px 6px;font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;margin-left:2px">Groq</span>
+          </button>
         </div>
       </div>
 

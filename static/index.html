@@ -566,9 +566,17 @@ textarea{resize:vertical;min-height:70px}
     </div><br>
     <div class="field" style="margin-bottom:20px">
       <label><i class="fas fa-lock"></i> Password</label>
-      <input type="password" id="l-pass" placeholder="Enter password"
-             autocomplete="current-password"
-             onkeydown="if(event.key==='Enter')doLogin()">
+      <div style="position:relative">
+        <input type="password" id="l-pass" placeholder="Enter password"
+               autocomplete="current-password"
+               onkeydown="if(event.key==='Enter')doLogin()"
+               style="padding-right:40px">
+        <button type="button" aria-label="Toggle password visibility"
+                onclick="(function(btn){var i=document.getElementById('l-pass');var show=i.type==='password';i.type=show?'text':'password';btn.querySelector('i').className=show?'fas fa-eye-slash':'fas fa-eye';})(this)"
+                style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;line-height:1;display:flex;align-items:center">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
     </div><br>
     <button class="btn btn-primary"
             style="width:100%;justify-content:center;padding:13px;font-size:14px"
