@@ -14,6 +14,10 @@ DEBUG = os.environ.get('DEBUG', 'false').lower() != 'false'
 _raw_hosts = os.environ.get('ALLOWED_HOSTS', '*' if DEBUG else '')
 ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(',') if h.strip()] or ['*']
 
+# Railway healthchecks use this Host header; allow it unless all hosts are already allowed
+if '*' not in ALLOWED_HOSTS and 'healthcheck.railway.app' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('healthcheck.railway.app')
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
