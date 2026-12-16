@@ -69,7 +69,10 @@ WSGI_APPLICATION = 'smartemr.wsgi.application'
 APPEND_SLASH = False  # all API URLs are defined without trailing slashes
 
 _DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
-if _DATABASE_URL:
+# Guard against Railway injecting an unresolved placeholder or empty string.
+# A valid URL must start with a recognised scheme (postgres://, postgresql://, etc.)
+_DB_URL_VALID = _DATABASE_URL.startswith(('postgres://', 'postgresql://'))
+if _DB_URL_VALID:
     DATABASES = {'default': dj_database_url.parse(_DATABASE_URL, conn_max_age=600)}
 else:
     DATABASES = {
