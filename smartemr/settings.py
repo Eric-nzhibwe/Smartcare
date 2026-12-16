@@ -68,12 +68,16 @@ WSGI_APPLICATION = 'smartemr.wsgi.application'
 
 APPEND_SLASH = False  # all API URLs are defined without trailing slashes
 
-DATABASES = {
-    'default': dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'emr.db'}",
-        conn_max_age=600,
-    )
-}
+_DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
+if _DATABASE_URL:
+    DATABASES = {'default': dj_database_url.parse(_DATABASE_URL, conn_max_age=600)}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'emr.db',
+        }
+    }
 
 # ── Password validation ───────────────────────────────────────────────────────
 # Enforces strong passwords system-wide (API + Django admin)
